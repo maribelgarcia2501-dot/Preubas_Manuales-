@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c2d">
+  <title>ManualHub Pro | Centro de conocimiento</title>
+  <link rel="stylesheet" href="manual.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><i data-lucide="layers"></i></div>
+        <div>
+          <h2>Sistema de Manuales <span></span></h2>
+          <small>Centro de conocimiento</small>
+        </div>
+      </div>
+
+      <div class="sidebar-label">MENÚ PRINCIPAL</div>
+      <nav class="navigation">
+        <button class="nav-link active" data-page="dashboard">
+          <i data-lucide="layout-dashboard"></i><span>Panel principal</span>
+        </button>
+        <button class="nav-link" data-page="library">
+          <i data-lucide="book-open"></i><span>Biblioteca de manuales</span>
+          <span class="nav-count" id="navManualCount">0</span>
+        </button>
+
+        <div class="nav-group">
+          <button class="nav-link" id="departmentToggle">
+            <i data-lucide="building-2"></i><span>Departamentos</span>
+            <i data-lucide="chevron-down" class="chevron"></i>
+          </button>
+          <div class="department-menu" id="departmentMenu">
+            <button data-department="Recursos Humanos"><i data-lucide="users"></i>Recursos Humanos</button>
+            <button data-department="MEG"><i data-lucide="briefcase-business"></i>MEG</button>
+            <button data-department="Operaciones"><i data-lucide="workflow"></i>Operaciones</button>
+            <button data-department="IT"><i data-lucide="monitor"></i>IT</button>
+            <button data-department="Bodega"><i data-lucide="warehouse"></i>Bodega</button>
+            <button data-department="Backoffice"><i data-lucide="clipboard-list"></i>Backoffice</button>
+            <button data-department="Marketing"><i data-lucide="megaphone"></i>Marketing</button>
+          </div>
+        </div>
+
+        <button class="nav-link" data-page="favorites">
+          <i data-lucide="star"></i><span>Favoritos</span>
+        </button>
+        <button class="nav-link" data-page="recent">
+          <i data-lucide="clock-3"></i><span>Actualizados recientemente</span>
+        </button>
+      </nav>
+
+      <button class="nav-link" onclick="window.location.href='panel.html'">
+  <i data-lucide="arrow-left"></i>
+  <span>Regresar</span>
+</button>
+
+      <div class="sidebar-bottom">
+        <div class="user-profile">
+          <div class="avatar">AD</div>
+          <div class="user-info"><strong>Administrador</strong><small>Gestión del sistema</small></div>
+          <i data-lucide="more-horizontal"></i>
+         
+          
+        </div>
+        <div class="">
+        
+        </div>
+      </div>
+    </aside>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="mobileMenu"><i data-lucide="menu"></i></button>
+          <div class="breadcrumb">Manuales<i data-lucide="chevron-right"></i> <strong id="breadcrumbCurrent">Panel principal</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="status-indicator"><span></span> Sistema activo</div>
+          <button class="icon-button" id="helpButton" title="Ayuda"><i data-lucide="circle-help"></i></button>
+          <div class="top-avatar">AD</div>
+        </div>
+      </header>
+
+      <section class="page-section active" id="dashboardPage">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> CENTRO DE CONOCIMIENTO</div>
+            <h1>Panel principal</h1>
+            <p class="page-subtitle">Toda la información de tu organización, en un solo lugar.</p>
+          </div>
+          <button class="primary-button" id="newManualDashboard"><i data-lucide="plus"></i> Nuevo manual</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span>Total de manuales</span><div class="stat-icon blue"><i data-lucide="book-open"></i></div></div>
+            <div class="stat-value" id="totalManuals">0</div>
+            <div class="stat-foot">Documentos registrados</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Departamentos</span><div class="stat-icon purple"><i data-lucide="building-2"></i></div></div>
+            <div class="stat-value" id="totalDepartments">7</div>
+            <div class="stat-foot">Áreas de la organización</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Publicados</span><div class="stat-icon green"><i data-lucide="check-circle-2"></i></div></div>
+            <div class="stat-value" id="publishedManuals">0</div>
+            <div class="stat-foot">Manuales disponibles</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>En revisión</span><div class="stat-icon orange"><i data-lucide="clock-3"></i></div></div>
+            <div class="stat-value" id="reviewManuals">0</div>
+            <div class="stat-foot">Pendientes de aprobación</div>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div><h2>Departamentos</h2><p>Explora los manuales por área de trabajo.</p></div>
+          <button class="text-button" data-go-page="library">Ver biblioteca <i data-lucide="arrow-up-right"></i></button>
+        </div>
+        <div class="department-grid" id="dashboardDepartments"></div>
+
+        <div class="content-grid">
+          <section class="panel featured-panel">
+            <div class="panel-heading"><div><h2>Manuales destacados</h2><p>Documentos importantes para tu equipo.</p></div><i data-lucide="sparkles"></i></div>
+            <div class="manual-list" id="featuredManuals"></div>
+          </section>
+          <section class="panel activity-panel">
+            <div class="panel-heading"><div><h2>Actividad reciente</h2><p>Últimos movimientos del sistema.</p></div><i data-lucide="activity"></i></div>
+            <div id="recentActivity" class="activity-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-section" id="libraryPage">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> DOCUMENTACIÓN</div><h1 id="libraryTitle">Biblioteca de manuales</h1><p class="page-subtitle" id="libraryDescription">Consulta, organiza y administra todos tus documentos.</p></div>
+          <button class="primary-button" id="newManualLibrary"><i data-lucide="plus"></i> Nuevo manual</button>
+        </div>
+        <div class="filter-panel">
+          <div class="search-box"><i data-lucide="search"></i><input id="searchInput" type="search" placeholder="Buscar manuales, palabras clave..."></div>
+          <select id="departmentFilter"><option value="">Todos los departamentos</option></select>
+          <select id="typeFilter"><option value="">Todos los tipos</option><option>Procedimiento</option><option>Política</option><option>Guía</option><option>Capacitación</option><option>Formato</option><option>Otro</option></select>
+          <select id="statusFilter"><option value="">Todos los estados</option><option value="Publicado">Publicado</option><option value="En revisión">En revisión</option><option value="Borrador">Borrador</option></select>
+          <select id="sortFilter"><option value="updated">Más recientes</option><option value="name">Nombre A-Z</option><option value="department">Departamento</option></select>
+        </div>
+        <div class="results-row"><span id="resultCount">0 documentos</span><button class="text-button" id="exportButton"><i data-lucide="download"></i> Exportar respaldo</button></div>
+        <div class="manual-grid" id="manualGrid"></div>
+        <div class="empty-state hidden" id="emptyState"><div class="empty-icon"><i data-lucide="folder-open"></i></div><h3>No se encontraron manuales</h3><p>Prueba con otros filtros o crea un nuevo documento.</p><button class="primary-button" id="emptyCreateButton"><i data-lucide="plus"></i> Crear manual</button></div>
+      </section>
+
+      <section class="page-section" id="favoritesPage">
+        <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> TUS DOCUMENTOS</div><h1>Favoritos</h1><p class="page-subtitle">Accede rápidamente a los manuales que más utilizas.</p></div></div>
+        <div class="manual-grid" id="favoritesGrid"></div>
+        <div class="empty-state" id="favoritesEmpty"><div class="empty-icon"><i data-lucide="star"></i></div><h3>Aún no tienes favoritos</h3><p>Marca tus manuales con una estrella para encontrarlos aquí.</p></div>
+      </section>
+
+      <section class="page-section" id="recentPage">
+        <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> ÚLTIMOS CAMBIOS</div><h1>Actualizados recientemente</h1><p class="page-subtitle">Los documentos modificados más recientemente.</p></div></div>
+        <div class="manual-grid" id="recentGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="manualModal">
+    <div class="modal modal-large">
+      <div class="modal-header"><div><span class="eyebrow">GESTIÓN DOCUMENTAL</span><h2 id="modalTitle">Crear nuevo manual</h2></div><button class="icon-button" id="closeModal"><i data-lucide="x"></i></button></div>
+      <form id="manualForm">
+        <input type="hidden" id="manualId">
+        <div class="form-grid">
+          <label class="form-field full">Nombre del manual<input id="manualName" required maxlength="120" placeholder="Ej. Procedimiento de ingreso de personal"></label>
+          <label class="form-field">Departamento<select id="manualDepartment" required><option value="">Seleccionar departamento</option></select></label>
+          <label class="form-field">Tipo de documento<select id="manualType" required><option value="">Seleccionar tipo</option><option>Procedimiento</option><option>Política</option><option>Guía</option><option>Capacitación</option><option>Formato</option><option>Otro</option></select></label>
+          <label class="form-field">Estado<select id="manualStatus"><option>Publicado</option><option>En revisión</option><option>Borrador</option></select></label>
+          <label class="form-field">Responsable<input id="manualAuthor" placeholder="Nombre del responsable"></label>
+          <label class="form-field full">Descripción<textarea id="manualDescription" rows="2" placeholder="Describe brevemente el contenido del manual..."></textarea></label>
+          <label class="form-field full">Contenido<textarea id="manualContent" rows="6" placeholder="Escribe aquí el contenido del manual..."></textarea></label>
+          <label class="form-field full">Etiquetas<input id="manualTags" placeholder="Ej. procesos, personal, seguridad (separadas por coma)"></label>
+        </div>
+        <div class="upload-section">
+          <div class="upload-heading"><div><strong>Archivos adjuntos</strong><p>PDF, Word, Excel, PowerPoint e imágenes. Máximo 50 MB por archivo.</p></div><i data-lucide="paperclip"></i></div>
+          <label class="upload-zone" id="uploadZone" for="fileInput"><i data-lucide="cloud-upload"></i><strong>Arrastra tus archivos aquí</strong><span>o haz clic para seleccionarlos</span><small>PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, PNG, JPG</small></label>
+          <input type="file" id="fileInput" multiple hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg">
+          <div id="attachmentList" class="attachment-list"></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="secondary-button" id="cancelModal">Cancelar</button><button type="submit" class="primary-button" id="saveManualButton"><i data-lucide="save"></i> Guardar manual</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal modal-large">
+      <div class="modal-header"><div><span class="eyebrow" id="detailDepartment">DEPARTAMENTO</span><h2 id="detailTitle">Título del manual</h2></div><button class="icon-button" id="closeDetail"><i data-lucide="x"></i></button></div>
+      <div class="detail-meta" id="detailMeta"></div>
+      <p class="detail-description" id="detailDescription"></p>
+      <div class="detail-tabs"><button class="detail-tab active" data-tab="content">Contenido</button><button class="detail-tab" data-tab="files">Archivos adjuntos <span id="detailFileCount">0</span></button></div>
+      <div id="detailContentTab" class="detail-content"></div>
+      <div id="detailFilesTab" class="detail-content hidden"><div id="detailAttachments" class="attachment-list"></div></div>
+      <div class="modal-footer"><button class="secondary-button" id="detailPrintButton"><i data-lucide="printer"></i> Imprimir</button><button class="primary-button" id="detailEditButton"><i data-lucide="pencil"></i> Editar manual</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal preview-modal">
+      <div class="modal-header"><h2 id="previewTitle">Vista previa</h2><button class="icon-button" id="closePreview"><i data-lucide="x"></i></button></div>
+      <div class="preview-body" id="previewBody"></div>
+    </div>
+  </div>
+
+
+  
+  <div class="toast" id="toast"><i data-lucide="check-circle-2"></i><span id="toastMessage">Acción completada</span></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="destacadas.js"></script>
+<script src="manuales.js"></script>
+</body>
+</html>
